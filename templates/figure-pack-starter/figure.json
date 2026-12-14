@@ -1,0 +1,24 @@
+{
+  "manifest": 2,
+  "api": 2,
+  "id": "__PACK_ID__",
+  "version": "0.1.0",
+  "name": { "zh": __DISPLAY_NAME_JSON__, "en": __DISPLAY_NAME_JSON__ },
+  "about": { "zh": __ABOUT_ZH_JSON__, "en": __ABOUT_EN_JSON__ },
+  "author": __AUTHOR_JSON__,
+  "license": "UNLICENSED",
+  "credits": [],
+  "entry": "figure.js",
+  "export": "createFigureBody",
+  "vocab": [
+    { "id": "neutral", "kind": "expression", "names": { "zh": ["平静"], "en": ["calm"] }, "about": { "zh": "自然待机表情", "en": "Neutral idle expression" }, "seconds": 0.5 },
+    { "id": "happy", "kind": "expression", "names": { "zh": ["开心"], "en": ["glad"] }, "about": { "zh": "开心的表情", "en": "Happy expression" }, "seconds": 0.7 },
+    { "id": "wink", "kind": "expression", "names": { "zh": ["眨眼"], "en": ["winked"] }, "about": { "zh": "眨一只眼", "en": "One-eye wink" }, "seconds": 0.5 },
+    { "id": "thinking", "kind": "expression", "names": { "zh": ["思考"], "en": ["ponder"] }, "about": { "zh": "思考表情", "en": "Thinking expression" }, "seconds": 0.7 },
+    { "id": "nod", "kind": "motion", "names": { "zh": ["点头"], "en": ["affirm"] }, "about": { "zh": "点头回应", "en": "Nod" }, "seconds": 1.0 },
+    { "id": "wave", "kind": "motion", "names": { "zh": ["招手"], "en": ["greet"] }, "about": { "zh": "抬手招呼", "en": "Wave hello" }, "seconds": 1.2 },
+    { "id": "sit", "kind": "motion", "names": { "zh": ["坐下"], "en": ["seated"] }, "about": { "zh": "坐下并保持", "en": "Sit and stay" }, "seconds": 0.8, "lasting": true },
+    { "id": "jump", "kind": "motion", "names": { "zh": ["跳跃"], "en": ["bounce"] }, "about": { "zh": "原地跳一下", "en": "Jump in place" }, "seconds": 0.8 }
+  ],
+  "can": { "walk": true }
+}

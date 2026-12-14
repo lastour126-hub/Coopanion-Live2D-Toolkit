@@ -1,0 +1,3 @@
+# Runtime adapter notes
+
+Choose the renderer/runtime before adding binaries here. The Coopanion pack iframe can fetch files belonging to its own pack with `asset(relativePath)` on supported app versions; it cannot fetch external URLs or other packs. Keep licensing notices with the selected runtime. One renderer adapter should own the front, side and back model resources and a view-state controller; it must preserve shared anchors, handle transition interruption and dispose every renderer/model resource when the figure unloads. Do not infer front/back orientation from the horizontal `facing` field alone.

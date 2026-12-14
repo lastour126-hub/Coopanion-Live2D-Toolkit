@@ -1,0 +1,26 @@
+# Generated character workspaces and model/export assets
+/characters/
+/build/
+/dist/
+*.psd
+*.psd2live
+*.p2lrt
+*.moc3
+*.cmo3
+*.can3
+*.zip
+
+# Local checkouts of upstream projects, when placed beside this toolkit
+/Coopanion/
+/psd2live/
+
+# Local tokens and credentials
+.env
+.env.*
+!.env.example
+*.token
+
+# Editor and operating-system noise
+.DS_Store
+Thumbs.db
+Desktop.ini

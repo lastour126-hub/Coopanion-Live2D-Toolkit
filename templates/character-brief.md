@@ -1,0 +1,36 @@
+# Desktop-pet character brief
+
+- Working name / pack ID:
+- Character role and personality:
+- Canonical visual reference and status (candidate / provisional lock / user-approved):
+- Canonical view set:
+  - Front identity reference and status:
+  - Full-body right-facing side movement master and status:
+  - Full-body back-facing model / turn-transition master and status:
+- Separate Live2D model set (one PSD2Live source project per view):
+  - Front Live2D model, primary detail model, source/export path and status:
+  - Side Live2D model, movement model, source/export path and status:
+  - Back Live2D model, turn-transition model, source/export path and status:
+  - Shared transition pose, canvas, ground line, scale and pivot anchors:
+  - View-switch trigger/mapping and transition style (runtime-verified / pending verification):
+  - Detail budget (front: highest; side/back: simplify only noncritical parts):
+- Canvas and intended on-screen size:
+- Silhouette, camera angle and resting pose:
+- Proportion anchor (e.g. total standing height = 3.0 head-heights; define crown-to-chin as one head-height; record torso/leg ratio if important):
+- Palette, clothing and accessories:
+- Art parts that must move independently:
+- Expressions needed:
+- Motions needed:
+- Chosen body-behavior fidelity tier (1 Whale-equivalent coverage / 2 polished movement / 3 character acting / 4 complete action set):
+- Chosen facial-expression fidelity tier (1 Whale-equivalent coverage / 2 polished expressions / 3 characterized expressions / 4 complete face):
+- Coopanion movement actions and interactions (track each selected word in `brief/coopanion-action-plan.md`):
+- Character-specific/custom actions beyond the Coopanion baseline (include trigger, key pose, recovery and whether runtime support is needed):
+- Body reactions while talking/listening/thinking or touched:
+- Shared transition-neutral pose / pose reference and status:
+- Directional mirroring safe (yes / exceptions and alternate parts):
+- Approved part list for this iteration:
+- Idle behavior and physics:
+- Coopanion words to support:
+- Runtime/export route under evaluation:
+- Constraints, licenses, credits:
+- Acceptance samples: side idle / left-right walk / talk / selected Coopanion body actions / selected expressions
