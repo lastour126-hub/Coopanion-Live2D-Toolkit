@@ -1,9 +1,26 @@
 ---
 name: psd2live-agent-iteration
-description: Use when turning a layered character PSD into a Live2D rig with PSD2Live, editing a PSD2Live project through its GUI or local MCP, or diagnosing iteration and export issues.
+description: Use when turning a layered character PSD into a Live2D rig with PSD2Live, using its headless CLI, editing a PSD2Live project through the GUI or local MCP, or diagnosing iteration and export issues.
 ---
 
 # PSD2Live rigging and iteration
+
+## Choose a PSD2Live run mode
+
+PSD2Live now publishes a standalone headless CLI bundle as well as the desktop package. Choose the run mode per task; all three views still need separate source files, projects and exports.
+
+- **Quick PSD-to-Cubism baseline:** use the standalone command-line entrypoint for an unattended first pass or repeatable export. On Windows, point `$p2l` at the bundle's `bin\psd2live-headless.bat` (or the installed desktop CLI executable); check `& $p2l --help` before using flags. Run one PSD at a time, for example:
+
+  ```powershell
+  $p2l = 'D:\Tools\PSD2Live\bin\psd2live-headless.bat'
+  & $p2l --lang zh --input '.\psd2live\source\front\front.psd' --output '.\psd2live\exports\front\cli-baseline'
+  ```
+
+  Repeat with the side and back PSDs and their matching output directories. This direct import pipeline produces Cubism-oriented outputs (such as `.cmo3` / `.moc3` and a JSON diagnostic, depending on flags/version); it is an export pipeline, not the editable `.psd2live` project checkpoint. Keep the PSD and original part sources. Inspect the emitted files and report before choosing a result for the figure pack.
+- **Editable Agent-driven iteration without the editor window:** use the headless bundle's CLI server and `call` commands. Start it with `psd2live server start --daemon --output json`, then open a saved `.psd2live` project using `psd2live call project_open --path <absolute-project-path>`. Read `workspace_overview`, inspect layers, use preview/dry-run operations, render PNG checks with `--out-dir`, and export after inspection. Use the installed version's `--help` and offline `help` catalog for exact options and schemas.
+- **Visual co-editing:** use the desktop app plus its local MCP endpoint when canvas judgment or hands-on mesh/physics editing is needed.
+
+Use the direct CLI for a quick baseline, batchable PSD-to-model conversion or a repeatable export. Use headless `server`/`call` or desktop MCP when the task needs editable project history, inspection, visual iteration or bounded changes. Do not equate CLI process success with a reviewed or Coopanion-ready model.
 
 ## Core rule
 

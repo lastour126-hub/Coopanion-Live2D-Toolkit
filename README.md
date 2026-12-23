@@ -41,13 +41,15 @@
 
 - Windows PowerShell 7（`pwsh`）用于脚本和 smoke test。
 - Codex 可读取本工具包目录；需要生成图像时，当前会话还需有可用的 ImageGen 能力。
-- PSD2Live 安装并启用本机 MCP 服务，用于 Agent 编辑当前工程。MCP 参数以运行版本公布的 schema 为准。
+- PSD2Live 桌面端与 MCP，或独立无头 CLI 发行包，用于工程编辑和导出。快速批量生成可用 headless CLI；需要工程检查、可回退迭代和视觉复核时，使用无头 `server`/`call` 工作方式或桌面端 MCP。具体入口和参数以安装版本的 `--help` / 离线手册为准。
 - Coopanion 桌面端和选定的模型运行时，用于最终 figure-pack 实测。
 
 Coopanion 和 PSD2Live 的上游项目与接口会更新。请使用目标版本的文档和运行时 schema；可选地将上游仓库并列检出，便于查阅本地示例和源码：
 
 - [Coopanion](https://github.com/Pal-AI-Lab/Coopanion)
 - [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+- [PSD2Live CLI 与无头 Agent 指南](https://github.com/tsunehimatoi/psd2live/blob/master/README4AGENT.md)
+- [PSD2Live 命令行文档](https://github.com/tsunehimatoi/psd2live/blob/master/docs/zh/guide/DEVELOPMENT.md)
 
 本工具包不包含这两个上游仓库、Live2D/Cubism SDK、运行时或可再分发的模型资产。它也不假定 Coopanion 原生加载 `.moc3` 或自动实现多模型交叉淡入淡出。
 
@@ -68,6 +70,8 @@ pwsh -NoProfile -File .\scripts\New-FigurePack.ps1 `
 新项目使用 `Coopanion-design-<name>` 目录。角色零件各自放在 `art/parts/<view>-<part>/`，每个零件文件夹记录独立图像序号和状态；PSD2Live 源工程与导出分别位于 `psd2live/source/front|side|back/` 和 `psd2live/exports/front|side|back/`。figure-pack 的三个模型资源目录是 `model/front/`、`model/side/`、`model/back/`。
 
 更多用法见 `skills/coopanion-live2d-workflow/SKILL.md` 和 `skills/` 下各阶段说明。提示卡是选项菜单，不是全量待办；最低制作档也必须保留三模型及其必要切换资产。
+
+PSD2Live 快速 CLI 路线与可编辑 headless Agent 路线见 `skills/psd2live-agent-iteration/SKILL.md`。直接 PSD CLI 的输出仍须按正面、侧面、背面分别检查；Cubism 导出不等于 `.psd2live` 可编辑工程，也不能单独证明 Coopanion figure-pack 可加载。
 
 ## 检查
 
